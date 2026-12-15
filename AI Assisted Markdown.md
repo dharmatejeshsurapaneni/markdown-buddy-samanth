@@ -73,6 +73,11 @@ The planned analysis will produce:
 - A scatter plot showing the relationship between discounts and sales.
 - Brief explanations of the findings after the analysis is run.
 
+## References
+
+- [GitHub Docs: Basic writing and formatting syntax](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
+- [tidyverse/dplyr README](https://github.com/tidyverse/dplyr/blob/main/README.md)
+  
 ## AI Assistance Disclosure
 
 Microsoft Copilot was used to assist with README organization, Markdown formatting, example-code drafting, and documentation review. The AI prompts focused on generating a professional README from the project summary, adding Installation, Example Code, and License sections, and reviewing Markdown syntax and clarity.
