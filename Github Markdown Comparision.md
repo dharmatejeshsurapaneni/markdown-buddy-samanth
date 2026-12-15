@@ -12,7 +12,6 @@ The project aims to:
 - Check data quality, including missing values.
 - Communicate findings using clear tables and charts.
 
-> **Data note:** This project is intended to use synthetic data only. Dataset fields and analysis results will be confirmed once the script and dataset are finalized.
 
 ## 2. Installation
 
