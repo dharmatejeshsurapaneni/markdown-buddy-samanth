@@ -1,0 +1,93 @@
+---
+title: "Superstore Sales and Orders Analysis Using R"
+author: "Samanth Surapaneni"
+output: html_document
+---
+
+# Purpose
+
+This document explains the R script `analysis.R`, which explores sales, discounts, and customer segments using **synthetic superstore data**. The script demonstrates basic data inspection, missing-value checks, grouped summaries, and a scatter plot. The data are generated for this example, so the findings do not describe a real business.
+
+## Inputs
+
+The script generates its own dataset, so **no external file is required**. It uses a fixed random seed (`400`) to produce the same example data each time.
+
+The generated dataset has 120 rows and four columns:
+
+- `Order_ID`: Unique identifier for each simulated order.
+- `Segment`: Consumer, Corporate, or Home Office.
+- `Sales`: Simulated sales amount.
+- `Discount`: Simulated discount rate, from 0 to 0.20.
+
+## Requirements
+
+- R (base R functions only).
+- RStudio or Posit Cloud for knitting this `.Rmd` document.
+- The `rmarkdown` package and a working Pandoc installation for HTML output. RStudio commonly provides Pandoc.
+
+## Code Walkthrough
+
+### 1. Create the synthetic dataset
+
+The script starts by generating sample sales records. Using a seed makes the results reproducible.
+
+```{r generate-data}
+set.seed(400)
+n <- 120
+orders <- data.frame(
+  Order_ID = sprintf("ORD-%03d", seq_len(n)),
+  Segment = sample(c("Consumer", "Corporate", "Home Office"), n, replace = TRUE),
+  Sales = round(runif(n, 25, 1500), 2),
+  Discount = sample(c(0, 0.05, 0.10, 0.15, 0.20), n, replace = TRUE)
+)
+```
+
+### 2. Inspect the data
+
+The first six records help check the column layout. The missing-value count shows whether any fields are empty.
+
+```{r inspect-data}
+head(orders)
+colSums(is.na(orders))
+```
+
+### 3. Summarize sales and orders by segment
+
+The code calculates total sales and the number of distinct order IDs for each customer segment. Because this synthetic dataset has one row per order, the distinct-order count also equals the number of records in each segment.
+
+```{r segment-summary}
+sales_by_segment <- aggregate(Sales ~ Segment, data = orders, FUN = sum)
+names(sales_by_segment)[2] <- "Total_Sales"
+order_counts <- aggregate(Order_ID ~ Segment, data = orders,
+                          FUN = function(x) length(unique(x)))
+names(order_counts)[2] <- "Unique_Orders"
+segment_summary <- merge(sales_by_segment, order_counts, by = "Segment")
+segment_summary
+```
+
+### 4. Visualize discounts and sales
+
+The scatter plot places discount rates on the horizontal axis and sales amounts on the vertical axis. It helps show whether a visible relationship appears in the simulated data. A pattern here should not be interpreted as evidence about actual customers.
+
+```{r discount-sales-plot, fig.width=7, fig.height=4.5}
+plot(orders$Discount, orders$Sales,
+     main = "Discount and Sales", xlab = "Discount", ylab = "Sales",
+     pch = 19, col = "steelblue")
+```
+
+## Outputs
+
+The script produces:
+
+1.  A preview of the first six rows of the synthetic dataset.
+2.  Missing-value counts for each column.
+3.  A table of total sales and unique orders by segment.
+4.  A scatter plot comparing discount rates and sales amounts.
+
+## Interpretation and Limitations
+
+The example shows how R can organize and visualize sales data. Since the values are randomly generated, the segment totals and plotted relationships are **illustrative only**. For a real analysis, the script would need to be updated to use an approved dataset and verified column names and types.
+
+## AI Assistance Disclosure
+
+Microsoft Copilot helped organize this R Markdown document and draft syntax-highlighted R code chunks. The prompts asked for Markdown formatting and code block examples, improved section organization and syntax highlighting, and a check against R Markdown best practices. The document was refined to make inputs and outputs explicit, use a reproducible synthetic dataset, and avoid presenting simulated results as real findings. The file still needs to be knitted and visually checked in RStudio or Posit Cloud.
