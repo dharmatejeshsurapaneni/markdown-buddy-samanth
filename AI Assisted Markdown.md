@@ -75,4 +75,4 @@ The planned analysis will produce:
 
 ## AI Assistance Disclosure
 
-Microsoft Copilot was used to assist with README organization, Markdown formatting, example-code drafting, and documentation review. The AI prompts focused on generating a professional README from the project summary, adding Installation, Example Code, and License sections, and reviewing Markdown syntax and clarity. The draft was revised to distinguish planned work from verified results, avoid inventing dataset dimensions, and clarify the difference between record counts and distinct order counts. The final R code, dataset details, and GitHub Markdown preview still need to be verified independently. Record the AI model/version and exact prompt history in the assignment appendix as required.
+Microsoft Copilot was used to assist with README organization, Markdown formatting, example-code drafting, and documentation review. The AI prompts focused on generating a professional README from the project summary, adding Installation, Example Code, and License sections, and reviewing Markdown syntax and clarity.
